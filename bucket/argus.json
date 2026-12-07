@@ -1,0 +1,42 @@
+{
+    "version": "0.7.0",
+    "description": "A modern task manager for Windows, built with Rust and GPUI.",
+    "homepage": "https://github.com/Ray-lea/Argus",
+    "license": "AGPL-3.0-or-later",
+    "notes": [
+        "Settings and history live in your Windows user profile (shared with the installed build) and survive updates/uninstalls.",
+        "The portable build only notifies about new versions; update with 'scoop update argus'.",
+        "If you enabled the privileged service, Task Manager replacement or run-as-administrator:",
+        "- after 'scoop update', click 'Update service' in Settings > Permissions;",
+        "- before 'scoop uninstall', turn those options off in Settings first."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.7.0/Argus_0.7.0_x64.exe#/argus.exe",
+            "hash": "aab5684c060dbc1b5c0b484f1f2ffd3f479a34a2e5abd0d725035f9f32ccd4a6"
+        },
+        "arm64": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.7.0/Argus_0.7.0_arm64.exe#/argus.exe",
+            "hash": "fd377a7ad06ce7d5dc8ac96c55410b735d25adee5b8f1dcc3ed652e583a4f2c2"
+        }
+    },
+    "bin": "argus.exe",
+    "shortcuts": [["argus.exe", "Argus"]],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe#/argus.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_arm64.exe#/argus.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt"
+                }
+            }
+        }
+    }
+}
